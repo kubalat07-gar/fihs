@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cm1mobt6u2hxk"]
+
+[ext_resource type="Script" uid="uid://baqevil1j16ep" path="res://scripts/item/fishing2/fishing.gd" id="1_afd8j"]
+[ext_resource type="Texture2D" uid="uid://cw8yu3ox2vypf" path="res://assets/sprites/fishing/fishingBarBGSprite.png" id="2_u18cm"]
+[ext_resource type="Script" uid="uid://b5pe3a1xefllx" path="res://scripts/item/fishing2/catch.gd" id="3_jirto"]
+[ext_resource type="Texture2D" uid="uid://bdina41ygu5j" path="res://assets/sprites/fishing/QTERingSprite.png" id="4_fkl7w"]
+[ext_resource type="AudioStream" uid="uid://bu8jit2csddk5" path="res://assets/sounds/misc/raahhhhhh.mp3" id="5_fkl7w"]
+[ext_resource type="Script" uid="uid://b26f2dysbkrt8" path="res://scripts/item/fishing2/fishing_fish.gd" id="5_jmpu6"]
+[ext_resource type="Texture2D" uid="uid://ctd772cuxg3gh" path="res://assets/sprites/fishing/QTEHitterSprite1.png" id="6_dxeeq"]
+[ext_resource type="Script" uid="uid://bcgfelq87o7f1" path="res://scripts/item/fishing2/fisharea.gd" id="7_kht1t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s155c"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bncpy"]
+size = Vector2(16.249998, 17.076923)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e586m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ixsdg"]
+
+[node name="Fishing" type="Node2D" unique_id=1705282373]
+position = Vector2(0, -200)
+script = ExtResource("1_afd8j")
+
+[node name="Bar" type="Area2D" parent="." unique_id=153705773]
+
+[node name="Sprite2D" type="Sprite2D" parent="Bar" unique_id=527020578]
+scale = Vector2(2, 2)
+texture = ExtResource("2_u18cm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bar" unique_id=1417748832]
+scale = Vector2(27, 5)
+shape = SubResource("RectangleShape2D_s155c")
+
+[node name="Catch" type="Area2D" parent="." unique_id=1876403749]
+script = ExtResource("3_jirto")
+
+[node name="Sprite2D" type="Sprite2D" parent="Catch" unique_id=267653567]
+scale = Vector2(2, 2)
+texture = ExtResource("4_fkl7w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Catch" unique_id=1644350655]
+position = Vector2(7.1525574e-07, -0.5)
+scale = Vector2(3.2, 6.5)
+shape = SubResource("RectangleShape2D_bncpy")
+
+[node name="Timer" type="Timer" parent="Catch" unique_id=1240937802]
+wait_time = 0.25
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Catch" unique_id=965185010]
+stream = ExtResource("5_fkl7w")
+
+[node name="Fish" type="RigidBody2D" parent="." unique_id=365890232]
+position = Vector2(500, 0)
+gravity_scale = 0.0
+script = ExtResource("5_jmpu6")
+
+[node name="Sprite2D" type="Sprite2D" parent="Fish" unique_id=1521217970]
+scale = Vector2(1.4, 1.75)
+texture = ExtResource("6_dxeeq")
+
+[node name="FishArea" type="Area2D" parent="Fish" unique_id=301450933]
+position = Vector2(-1, 0)
+script = ExtResource("7_kht1t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fish/FishArea" unique_id=1058198671]
+scale = Vector2(1.75, 5)
+shape = SubResource("RectangleShape2D_e586m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fish" unique_id=999190661]
+shape = SubResource("RectangleShape2D_ixsdg")
+disabled = true
+
+[connection signal="area_entered" from="Bar" to="Fish/FishArea" method="_on_bar_area_entered"]
+[connection signal="area_exited" from="Bar" to="Fish/FishArea" method="_on_bar_area_exited"]
+[connection signal="area_entered" from="Catch" to="Catch" method="_on_area_entered"]
+[connection signal="area_exited" from="Catch" to="Catch" method="_on_area_exited"]

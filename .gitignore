@@ -1,0 +1,9 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Build output (exe is published in GitHub Releases)
+build/
+
+# Local backups
+_backups/

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://ctoe3v6yat4nw"]
+
+[ext_resource type="Script" uid="uid://bgx7aw34t3qj1" path="res://scripts/item/fishing2/water.gd" id="1_qivwg"]
+[ext_resource type="PackedScene" uid="uid://h0ttyuek2or6" path="res://scenes/item/intereact.tscn" id="3_cgyqx"]
+
+[node name="Water" type="Node2D" unique_id=1291943377]
+scale = Vector2(0.5, 0.5)
+script = ExtResource("1_qivwg")
+
+[node name="Intereact" parent="." unique_id=365983137 instance=ExtResource("3_cgyqx")]

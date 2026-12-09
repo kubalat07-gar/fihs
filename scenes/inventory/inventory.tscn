@@ -1,0 +1,239 @@
+[gd_scene format=3 uid="uid://cihyu7iu7h8ow"]
+
+[ext_resource type="FontFile" uid="uid://dp8s35ilrpxs0" path="res://assets/fonts/Pixelon.ttf" id="font_pixelon"]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/inventorySprite.png" id="1_4axmw"]
+[ext_resource type="Script" uid="uid://cp44tjidcrs0q" path="res://scripts/inventory/showinv.gd" id="1_el5y6"]
+[ext_resource type="PackedScene" uid="uid://cn2pvxboy6a5g" path="res://scenes/inventory/slot.tscn" id="2_el5y6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stats"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.56078434, 0.3372549, 0.23137255, 1)
+border_width_left = 9
+border_width_top = 9
+border_width_right = 9
+border_width_bottom = 9
+border_color = Color(0.4745098, 0.2509804, 0.14509805, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_equip"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+bg_color = Color(0.56078434, 0.3372549, 0.23137255, 1)
+border_width_left = 9
+border_width_top = 9
+border_width_right = 9
+border_width_bottom = 9
+border_color = Color(0.4745098, 0.2509804, 0.14509805, 1)
+
+[node name="Inventory" type="Control" unique_id=264113339]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_el5y6")
+slot_scale = 1.15
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1064319937]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -662.4
+offset_top = -363.4
+offset_right = 662.4
+offset_bottom = 382.375
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_4axmw")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1395103111]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -437.0
+offset_top = -211.6
+offset_right = 335.8
+offset_bottom = 124.2
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 14
+columns = 9
+
+[node name="Equip" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -566.0
+offset_top = -234.6
+offset_right = -464.0
+offset_bottom = 147.2
+theme_override_styles/panel = SubResource("StyleBoxFlat_equip")
+
+[node name="VBox" type="VBoxContainer" parent="Equip"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 4
+
+[node name="RodLabel" type="Label" parent="Equip/VBox"]
+theme_override_fonts/font = ExtResource("font_pixelon")
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Rod"
+horizontal_alignment = 1
+
+[node name="RodSlot" parent="Equip/VBox" instance=ExtResource("2_el5y6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="HookLabel" type="Label" parent="Equip/VBox"]
+theme_override_fonts/font = ExtResource("font_pixelon")
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Hook"
+horizontal_alignment = 1
+
+[node name="HookSlot" parent="Equip/VBox" instance=ExtResource("2_el5y6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="BaitLabel" type="Label" parent="Equip/VBox"]
+theme_override_fonts/font = ExtResource("font_pixelon")
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Bait"
+horizontal_alignment = 1
+
+[node name="BaitSlot" parent="Equip/VBox" instance=ExtResource("2_el5y6")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Stats" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 372.0
+offset_top = -234.6
+offset_right = 568.0
+offset_bottom = 147.2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stats")
+
+[node name="Label" type="Label" parent="Stats"]
+theme_override_fonts/font = ExtResource("font_pixelon")
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 22
+
+[node name="Slot" parent="GridContainer" unique_id=649160834 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot2" parent="GridContainer" unique_id=1624611277 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot3" parent="GridContainer" unique_id=2049399806 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot4" parent="GridContainer" unique_id=836507246 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot5" parent="GridContainer" unique_id=132925653 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot6" parent="GridContainer" unique_id=309487867 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot7" parent="GridContainer" unique_id=1975511520 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot8" parent="GridContainer" unique_id=1701876391 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot9" parent="GridContainer" unique_id=925121973 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot10" parent="GridContainer" unique_id=474227899 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot11" parent="GridContainer" unique_id=372465004 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot12" parent="GridContainer" unique_id=100681692 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot13" parent="GridContainer" unique_id=319622963 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot14" parent="GridContainer" unique_id=1238970038 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot15" parent="GridContainer" unique_id=956424018 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot16" parent="GridContainer" unique_id=1880109997 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot17" parent="GridContainer" unique_id=1518877544 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot18" parent="GridContainer" unique_id=956410639 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot19" parent="GridContainer" unique_id=77186387 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot20" parent="GridContainer" unique_id=355725008 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot21" parent="GridContainer" unique_id=1929025008 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot22" parent="GridContainer" unique_id=1934642394 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot23" parent="GridContainer" unique_id=1747217856 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot24" parent="GridContainer" unique_id=910659752 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot25" parent="GridContainer" unique_id=1367177908 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot26" parent="GridContainer" unique_id=1405754689 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot27" parent="GridContainer" unique_id=1728861463 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot28" parent="GridContainer" unique_id=1060624020 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot29" parent="GridContainer" unique_id=309229149 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot30" parent="GridContainer" unique_id=248550761 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot31" parent="GridContainer" unique_id=1494129294 instance=ExtResource("2_el5y6")]
+layout_mode = 2
+
+[node name="Slot32" parent="GridContainer" unique_id=1759244825 instance=ExtResource("2_el5y6")]
+layout_mode = 2

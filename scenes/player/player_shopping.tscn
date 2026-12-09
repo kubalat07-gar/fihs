@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dm3a2xvwb11mf"]
+
+[ext_resource type="Script" uid="uid://dbx4xmaqgk0io" path="res://scripts/player/player_shopping.gd" id="1_5load"]
+
+[node name="PlayerShopping" type="Control" unique_id=809010349]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_5load")

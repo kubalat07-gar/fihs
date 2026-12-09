@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://j8plajlawhcp"]
+
+[ext_resource type="Script" uid="uid://0xg6c4gams6o" path="res://scripts/levels/sleep.gd" id="1_co5le"]
+
+[node name="Sleep" type="Node2D" unique_id=669653693]
+script = ExtResource("1_co5le")
+end = "res://scenes/levels/level_test.tscn"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=771169985]
+offset_right = 1158.0
+offset_bottom = 654.0
+color = Color(0, 0, 0, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=1124226963]
+wait_time = 2.0

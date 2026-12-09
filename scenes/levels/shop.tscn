@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://di8wieybfb2il"]
+
+[ext_resource type="PackedScene" uid="uid://dm3a2xvwb11mf" path="res://scenes/player/player_shopping.tscn" id="1_f1n2c"]
+[ext_resource type="Texture2D" uid="uid://dvf6ogwhcphyn" path="res://assets/sprites/world/backGroundSprite.png" id="1_rykso"]
+[ext_resource type="Texture2D" uid="uid://co5a8sgytin27" path="res://assets/sprites/characters/npc/shopkeeper/boySprite.png" id="3_27pq4"]
+[ext_resource type="AudioStream" uid="uid://bu8jit2csddk5" path="res://assets/sounds/misc/raahhhhhh.mp3" id="4_lma4g"]
+[ext_resource type="Texture2D" uid="uid://cwwo7rqkpb4y8" path="res://assets/sprites/ui/buttonBackgroundIdkSprite.png" id="4_wducc"]
+[ext_resource type="Texture2D" uid="uid://dwfvuhd014ums" path="res://assets/sprites/ui/textButtonSprite.png" id="5_27pq4"]
+[ext_resource type="FontFile" uid="uid://dp8s35ilrpxs0" path="res://assets/fonts/Pixelon.ttf" id="6_wducc"]
+[ext_resource type="Script" path="res://scripts/levels/fit_screen.gd" id="7_fit"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_e586m"]
+font = ExtResource("6_wducc")
+font_size = 30
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_btn"]
+atlas = ExtResource("5_27pq4")
+region = Rect2(97, 22, 273, 68)
+
+[node name="Shop" type="Control" unique_id=1570675575]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1174451232]
+position = Vector2(573.44446, 327.25003)
+scale = Vector2(4, 4)
+texture = ExtResource("1_rykso")
+
+[node name="Shopkeeper" type="Sprite2D" parent="." unique_id=1329141733]
+position = Vector2(622.00006, 356)
+scale = Vector2(4.6, 4.6)
+texture = ExtResource("3_27pq4")
+
+[node name="PlayerShopping" parent="." unique_id=772733202 instance=ExtResource("1_f1n2c")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+end = "res://scenes/levels/level_test.tscn"
+pos = Vector2(284, 400)
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="PlayerShopping" unique_id=638244299]
+stream = ExtResource("4_lma4g")
+
+[node name="ShopChoice" type="Control" parent="." unique_id=1862555048]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="ShopChoice" unique_id=99472567]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.66300005
+anchor_right = 0.9
+anchor_bottom = 0.66300005
+offset_top = -20.624023
+offset_bottom = 170.6
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("4_wducc")
+
+[node name="GridContainer" type="GridContainer" parent="ShopChoice" unique_id=412630253]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1
+anchor_top = 0.66300005
+anchor_right = 0.9
+anchor_bottom = 0.66300005
+offset_top = -20.624023
+offset_bottom = 170.6
+grow_horizontal = 2
+grow_vertical = 2
+columns = 2
+
+[node name="Buy" type="Button" parent="ShopChoice/GridContainer" unique_id=1080776907]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+icon = SubResource("AtlasTexture_btn")
+flat = true
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="ShopChoice/GridContainer/Buy" unique_id=1648216117]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -15.5
+offset_right = 30.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "BUY"
+label_settings = SubResource("LabelSettings_e586m")
+horizontal_alignment = 1
+
+[node name="Sell" type="Button" parent="ShopChoice/GridContainer" unique_id=1817219641]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+icon = SubResource("AtlasTexture_btn")
+flat = true
+icon_alignment = 1
+
+[node name="Label" type="Label" parent="ShopChoice/GridContainer/Sell" unique_id=1972460980]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -35.0
+offset_top = -15.5
+offset_right = 35.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "SELL"
+label_settings = SubResource("LabelSettings_e586m")
+horizontal_alignment = 1
+
+[node name="FitScreen" type="Node" parent="."]
+script = ExtResource("7_fit")
+
+[connection signal="pressed" from="ShopChoice/GridContainer/Buy" to="PlayerShopping" method="_on_buy_pressed"]
+[connection signal="pressed" from="ShopChoice/GridContainer/Sell" to="PlayerShopping" method="_on_sell_pressed"]

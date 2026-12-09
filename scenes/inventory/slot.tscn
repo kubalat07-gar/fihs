@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://cn2pvxboy6a5g"]
+
+[ext_resource type="Texture2D" uid="uid://wpfmhmyvv3sj" path="res://assets/sprites/ui/inventory_slot.png" id="1_a2xxs"]
+[ext_resource type="Script" uid="uid://cin46plrb0wyc" path="res://scripts/inventory/slot.gd" id="2_0xnbr"]
+[ext_resource type="Texture2D" uid="uid://cy2super2uprt" path="res://assets/sprites/placeholders/items/PlaceholderFish.png" id="2_x1gds"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/infoPanelSprite.png" id="4_ck1dj"]
+[ext_resource type="FontFile" uid="uid://dp8s35ilrpxs0" path="res://assets/fonts/Pixelon.ttf" id="font_pixelon"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_x8lmm"]
+line_spacing = -4.0
+font_size = 15
+
+[sub_resource type="LabelSettings" id="LabelSettings_ck1dj"]
+font_size = 11
+
+[node name="Slot" type="TextureRect" unique_id=649160834]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 64.0
+offset_bottom = 64.0
+texture = ExtResource("1_a2xxs")
+expand_mode = 1
+script = ExtResource("2_0xnbr")
+
+[node name="ItemVis" type="TextureRect" parent="." unique_id=515926947]
+visible = false
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 64.0
+texture = ExtResource("2_x1gds")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Amount" type="Label" parent="." unique_id=1379720229]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -37.0
+offset_top = -23.0
+offset_right = -3.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("font_pixelon")
+theme_override_font_sizes/font_size = 22
+text = "100"
+horizontal_alignment = 2
+
+[node name="Price" type="Label" parent="." unique_id=2041970314]
+layout_mode = 1
+offset_right = 28.0
+offset_bottom = 23.0
+text = "1000$$$$"
+
+[node name="Info" type="NinePatchRect" parent="." unique_id=1310205689]
+visible = false
+layout_mode = 1
+offset_left = -23.0
+offset_top = -110.0
+offset_right = 87.0
+offset_bottom = -4.0
+texture = ExtResource("4_ck1dj")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="Label" type="Label" parent="Info" unique_id=1411122584]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.007
+anchor_right = 1.0
+anchor_bottom = 0.319
+offset_left = 6.5
+offset_top = 1.2369986
+offset_right = -2.5
+offset_bottom = 1.2549973
+grow_horizontal = 2
+text = "XXXXXXXXXXXXXXXXXXXXXX"
+label_settings = SubResource("LabelSettings_x8lmm")
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="Info" unique_id=381992447]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.29500002
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.5
+offset_top = 10.844997
+offset_right = -0.5
+offset_bottom = 9.839996
+grow_horizontal = 2
+text = "Type: XXXXXXXX
+Rarity: XXXXXXXX
+Level: X"
+label_settings = SubResource("LabelSettings_ck1dj")
+autowrap_mode = 3
+
+[connection signal="mouse_entered" from="ItemVis" to="." method="_on_item_vis_mouse_entered"]
+[connection signal="mouse_exited" from="ItemVis" to="." method="_on_item_vis_mouse_exited"]

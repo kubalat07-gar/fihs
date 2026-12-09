@@ -1,0 +1,221 @@
+[gd_scene format=3 uid="uid://x7ixskn1mbjl"]
+
+[ext_resource type="Script" uid="uid://d4kurje6pj2rh" path="res://scripts/player/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://tu7wpp3t5lx7" path="res://assets/sprites/world/treeSprite.png" id="2_75vfm"]
+[ext_resource type="Texture2D" uid="uid://7ilutnqvu00q" path="res://assets/sprites/placeholders/characters/PlaceholderPlayer.png" id="2_dovo2"]
+[ext_resource type="Texture2D" uid="uid://dacn4skyhdn2h" path="res://assets/sprites/characters/player/WalkCycleSprites.png" id="2_lvxji"]
+[ext_resource type="Texture2D" uid="uid://c5kui8fb4j276" path="res://assets/sprites/characters/player/WalkCycleSpritesf.png" id="3_p47bc"]
+[ext_resource type="AudioStream" uid="uid://bu8jit2csddk5" path="res://assets/sounds/misc/raahhhhhh.mp3" id="5_p47bc"]
+[ext_resource type="FontFile" uid="uid://dp8s35ilrpxs0" path="res://assets/fonts/Pixelon.ttf" id="7_0owmy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yj68g"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(24, 11, 33, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_75vfm"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(123, 53, 25, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0owmy"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(58, 11, 19, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qek5x"]
+atlas = ExtResource("3_p47bc")
+region = Rect2(10, 48, 19, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5gtgg"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(123, 11, 25, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h17s1"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(123, 53, 25, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_je7p5"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(149, 53, 25, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fm80t"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(175, 53, 25, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx1jg"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(58, 11, 19, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugbui"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(78, 11, 19, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fcs02"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(98, 11, 19, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_myrg7"]
+atlas = ExtResource("3_p47bc")
+region = Rect2(10, 48, 19, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kvlxm"]
+atlas = ExtResource("3_p47bc")
+region = Rect2(29, 48, 19, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uf5tr"]
+atlas = ExtResource("3_p47bc")
+region = Rect2(48, 48, 19, 41)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgqa7"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(123, 11, 25, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ydkj"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(148, 11, 25, 40)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3j4b4"]
+atlas = ExtResource("2_lvxji")
+region = Rect2(173, 11, 25, 40)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e586m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yj68g")
+}],
+"loop": 1,
+"name": &"fishing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_75vfm")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0owmy")
+}],
+"loop": 1,
+"name": &"idle_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qek5x")
+}],
+"loop": 1,
+"name": &"idle_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5gtgg")
+}],
+"loop": 1,
+"name": &"idle_up",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h17s1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_je7p5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fm80t")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx1jg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugbui")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fcs02")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_myrg7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kvlxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uf5tr")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgqa7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8ydkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3j4b4")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dw62g"]
+size = Vector2(20, 17)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bncpy"]
+font = ExtResource("7_0owmy")
+font_size = 64
+font_color = Color(0.8156863, 0, 0, 1)
+
+[node name="Player" type="CharacterBody2D" unique_id=2030503432]
+script = ExtResource("1_onrkg")
+speed = 15000
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=933343076]
+scale = Vector2(3.5, 3.5)
+sprite_frames = SubResource("SpriteFrames_e586m")
+animation = &"fishing"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=328404622]
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_dovo2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1237703691]
+position = Vector2(0, 52)
+scale = Vector2(2.5, 2)
+shape = SubResource("RectangleShape2D_dw62g")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1708509349]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=232812914]
+stream = ExtResource("5_p47bc")
+parameters/looping = false
+
+[node name="Label" type="Label" parent="." unique_id=691942746]
+visible = false
+offset_left = -570.0
+offset_top = -320.0
+offset_right = -530.0
+offset_bottom = -297.0
+text = "Leaving..."
+label_settings = SubResource("LabelSettings_bncpy")
+
+[node name="Quit" type="Timer" parent="." unique_id=589025773]
+wait_time = 3.0

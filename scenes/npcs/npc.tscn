@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bshy7r4c0lwsj"]
+
+[ext_resource type="Script" uid="uid://bgmfyo6ebftjn" path="res://scripts/npcs/npc.gd" id="1_5ejjj"]
+[ext_resource type="Texture2D" uid="uid://b5aew2f7qg3gx" path="res://assets/sprites/placeholders/characters/PlaceholderNPC2.png" id="2_5ejjj"]
+[ext_resource type="PackedScene" uid="uid://h0ttyuek2or6" path="res://scenes/item/intereact.tscn" id="3_uit3j"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dw62g"]
+size = Vector2(20, 30)
+
+[node name="Npc" type="StaticBody2D" unique_id=1928082226]
+script = ExtResource("1_5ejjj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=328404622]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_5ejjj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1237703691]
+position = Vector2(0, 46)
+scale = Vector2(3, 2)
+shape = SubResource("RectangleShape2D_dw62g")
+
+[node name="Intereact" parent="." unique_id=365983137 instance=ExtResource("3_uit3j")]
+position = Vector2(0, 30)
+scale = Vector2(0.6, 0.6)

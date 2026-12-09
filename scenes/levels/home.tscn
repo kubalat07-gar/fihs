@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bdr7ymmfi45ru"]
+
+[ext_resource type="Script" uid="uid://cggcwy4pvtguy" path="res://scripts/levels/home.gd" id="1_home"]
+[ext_resource type="Texture2D" uid="uid://82li6sxwq6c6" path="res://assets/sprites/world/backGroundHouseSprite.png" id="2_bg"]
+[ext_resource type="Texture2D" uid="uid://co6wta5vyjm1t" path="res://assets/sprites/world/aquarko.png" id="3_aq"]
+[ext_resource type="FontFile" uid="uid://dp8s35ilrpxs0" path="res://assets/fonts/Pixelon.ttf" id="4_font"]
+[ext_resource type="Script" uid="uid://dy2tk4cb8t7jv" path="res://scripts/levels/fit_screen.gd" id="5_fit"]
+[ext_resource type="Texture2D" uid="uid://b4e6tgaesqvpv" path="res://assets/sprites/world/bedSprite.png" id="6_bed"]
+[ext_resource type="Texture2D" uid="uid://cpwd5tmfj4xai" path="res://assets/sprites/world/chairSprite.png" id="7_chair"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font = ExtResource("4_font")
+font_size = 20
+
+[node name="Home" type="Control" unique_id=2076325666]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_home")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=367868590]
+position = Vector2(576, 324)
+scale = Vector2(4, 4)
+texture = ExtResource("2_bg")
+
+[node name="Bed" type="TextureButton" parent="." unique_id=1108702297]
+layout_mode = 0
+offset_top = 168.0
+offset_right = 174.0
+offset_bottom = 288.0
+scale = Vector2(4, 4)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("6_bed")
+
+[node name="Aquarium" type="TextureButton" parent="." unique_id=708924261]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 304.0
+offset_right = 920.0
+offset_bottom = 343.0
+scale = Vector2(4, 4)
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("3_aq")
+
+[node name="Chair" type="Sprite2D" parent="." unique_id=598305826]
+position = Vector2(908, 416)
+scale = Vector2(4, 4)
+texture = ExtResource("7_chair")
+centered = false
+
+[node name="Hint" type="Label" parent="." unique_id=1865316177]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = 420.0
+offset_bottom = 48.0
+text = "ESC - leave"
+label_settings = SubResource("LabelSettings_hint")
+
+[node name="FitScreen" type="Node" parent="." unique_id=1692834425]
+script = ExtResource("5_fit")

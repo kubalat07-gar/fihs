@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://d4f7txritsm0p"]
+
+[ext_resource type="Script" uid="uid://b0wwlvs7pc3oq" path="res://scripts/inventory/showinv_add.gd" id="1_wqnad"]
+[ext_resource type="PackedScene" uid="uid://u4y2jy684uq7" path="res://scenes/inventory/slot_boost.tscn" id="3_c7edm"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_box"]
+bg_color = Color(0, 0.341, 1, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0, 0.275, 0.804, 1)
+
+[node name="AddInventory" type="Control" unique_id=264113339]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wqnad")
+
+[node name="Box" type="Panel" parent="." unique_id=1064319937]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -140.0
+offset_right = 280.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_box")
+
+[node name="Aquarium" type="GridContainer" parent="Box" unique_id=1730452291]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 32.0
+offset_right = 528.0
+offset_bottom = 208.0
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 48
+columns = 7
+
+[node name="Slot1" parent="Box/Aquarium" unique_id=649160834 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot2" parent="Box/Aquarium" unique_id=1979989257 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot3" parent="Box/Aquarium" unique_id=2028291790 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot4" parent="Box/Aquarium" unique_id=1038161983 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot5" parent="Box/Aquarium" unique_id=1411588508 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot6" parent="Box/Aquarium" unique_id=684332451 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot7" parent="Box/Aquarium" unique_id=19396037 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot8" parent="Box/Aquarium" unique_id=194400577 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot9" parent="Box/Aquarium" unique_id=1199026520 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot10" parent="Box/Aquarium" unique_id=1840219375 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot11" parent="Box/Aquarium" unique_id=1950331486 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot12" parent="Box/Aquarium" unique_id=2060442597 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot13" parent="Box/Aquarium" unique_id=1583920471 instance=ExtResource("3_c7edm")]
+layout_mode = 2
+
+[node name="Slot14" parent="Box/Aquarium" unique_id=907316284 instance=ExtResource("3_c7edm")]
+layout_mode = 2
